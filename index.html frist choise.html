@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SSVM Khandahata | School Finance Portal</title>
+<meta name="claude:search" content="A landing page and school accounting app for SSVM Khandahata. Create fee receipts and expense vouchers and see the double column cash book and ledgers update automatically.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#f4f6fa;--card:#fff;--ink:#17213a;--line:#cfd6e4;--acc:#1f4e9c;--on:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1524;--card:#19223a;--ink:#e8ecf6;--line:#34405e;--acc:#8fb4ff;--on:#0f1524}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1524;--card:#19223a;--ink:#e8ecf6;--line:#34405e;--acc:#8fb4ff;--on:#0f1524}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+header,main{max-width:900px;margin:auto;padding:10px}h1{font-size:19px;margin:0;color:var(--acc)}h2{font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:6px 10px}
+button.on,button.go{background:var(--acc);color:var(--on)}
+label{display:block;margin:8px 0}label input,label select{display:block;width:100%}
+.g{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}.c b{display:block;font-size:20px}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:6px;text-align:left;white-space:nowrap}
+#msg{color:var(--acc);font-weight:600;min-height:20px}
+.hero{background:#14336b;color:#fff;text-align:center;padding:56px 16px}.hero h1{color:#fff;font-size:32px}.hero button{background:#ffcf4d;color:#17213a;border:0;font-weight:700;padding:8px 28px}.feat{max-width:900px;margin:auto;padding:16px}
+.two{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}.ph{display:none}
+@media(min-width:800px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@page{size:A4 landscape;margin:8mm}
+@media print{:root,:root[data-theme]{--bg:#fff;--card:#fff;--ink:#000;--line:#555;--acc:#000}header,#msg,.np{display:none}main{max-width:none;padding:0}.ph{display:block;text-align:center}.two{grid-template-columns:1fr 1fr;gap:4mm}.w{overflow:visible}td,th{font-size:9px;padding:2px 3px;white-space:normal;overflow-wrap:anywhere}}
+@media screen{
+:root:root{--bg:#d6efff;--card:#fff;--ink:#0b2a3f;--line:#a9d4ee;--acc:#05628f;--on:#fff}
+body{line-height:1.5}
+#portal header,.hero{background:#87ceeb;color:#0b2a3f}#portal header h1,.hero h1{color:#0b2a3f;text-align:center}#portal header>div{text-align:center}
+.hero button{background:#fff;color:#05628f}
+nav{justify-content:center}button,input,select{border-radius:10px}button{font-weight:600}
+input,select{margin-top:3px}
+.c{border-radius:12px}th{background:#87ceeb;color:#0b2a3f}
+#f{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+}
+@media screen and (prefers-color-scheme:dark){:root:root:not([data-theme=light]){--bg:#0a2233;--card:#10314a;--ink:#e5f5ff;--line:#2b5a7a;--acc:#87ceeb;--on:#0a2233}}
+@media screen{:root:root[data-theme=dark]{--bg:#0a2233;--card:#10314a;--ink:#e5f5ff;--line:#2b5a7a;--acc:#87ceeb;--on:#0a2233}}
+[hidden]{display:none!important}
+@media screen{
+body{font:15px/1.5 system-ui,-apple-system,Roboto,sans-serif}
+#portal header{max-width:none;background:var(--card);color:var(--ink);border-radius:0;border-bottom:3px solid #38bdf8;box-shadow:0 2px 10px #0b2a3f1a;padding:14px 10px 10px}
+#portal header h1{color:var(--acc);font-size:20px;letter-spacing:.5px}#portal header>div{opacity:.7;font-size:12px}
+nav{max-width:900px;margin:10px auto 0}nav button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:40px;font-size:14px}
+nav button.on{background:#0369a1;border-color:#0369a1;color:#fff}
+main{padding:14px}h2{font-size:16px;margin:22px 0 10px;border-left:4px solid #38bdf8;padding-left:10px;color:var(--ink)}
+label{font-size:13px;font-weight:600}input,select,textarea{font-weight:400;width:100%}input[type=checkbox]{width:22px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #38bdf866;border-color:#0284c7}
+button{border-radius:8px}button.go,main button.go{background:#0369a1;color:#fff;border:0;min-height:46px;padding:8px 20px}
+#f,.c{border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px #0b2a3f14,0 6px 18px #0b2a3f0f}
+.g{gap:12px}.c{border-top:1px solid var(--line);border-left:4px solid #38bdf8;font-size:13px}.c b{font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}
+.g>button.go{min-height:88px;font-size:17px}
+.w{border:1px solid var(--line);border-radius:10px;box-shadow:none}table{font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:0;border-bottom:1px solid var(--line);padding:10px}th{background:#0369a1;color:#fff;font-weight:600}
+.hero{background:#87ceeb;border-radius:0 0 24px 24px;padding:64px 20px}.hero h1{font-size:clamp(26px,7vw,40px)}
+.hero button{background:#0369a1;color:#fff;border:0;padding:10px 32px;margin-top:14px}.feat .c b{font-size:16px}
+}
+</style></head><body>
+<section id="land"><div class="hero"><h1 class="sn">SSVM KHANDAHATA</h1><p>School Official &amp; Financial Management Portal</p><button id="enter">Open Portal</button><div id="box" hidden style="max-width:280px;margin:12px auto"><p id="hint" role="status"></p><label>Mobile number<input id="user" inputmode="tel" autocomplete="username"></label><label>Password<input id="pw" type="password" autocomplete="current-password"></label><label id="rcl" hidden>Recovery code<input id="rc" autocomplete="off"></label><label id="apl" hidden>Password of an existing user (approval)<input id="ap" type="password" autocomplete="off"></label><button id="login">Login</button> <button id="reg">New registration</button> <button id="forgot">Forgot password?</button></div></div>
+<div class="g feat"><div class="c"><b>Fee Receipts</b>Record fees under one or more categories.</div><div class="c"><b>Payment Vouchers</b>Track salaries, bills and other expenses.</div><div class="c"><b>Cash Book</b>Cash and bank columns update automatically.</div><div class="c"><b>Ledgers</b>Every entry posts as debit and credit.</div></div></section>
+<div id="portal" hidden><header><h1 class="sn">SSVM KHANDAHATA</h1><div>Records are saved only in this browser</div><nav id="nav"></nav><p style="text-align:center;margin:8px 0 0"><button id="logout" hidden>Logout</button></p></header>
+<main><div id="msg" role="status"></div><p class="np"><button id="back" hidden>← Back</button></p><div id="app"></div></main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),KEY='ssvm-portal';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rs=n=>'₹'+n.toLocaleString('en-IN'),dmy=d=>d.split('-').reverse().join('-');
+const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const FEES=['Admission','Tuition','Development','Medical','Examination','Annual','Laboratory','Library','Computer','Sports','Transportation','Uniform','Miscellaneous'].map(x=>x+' Fee');
+const EXP=['Staff Salary','Teacher Salary','Electricity Bill','Water Bill','School Maintenance','Furniture Purchase','Stationery','Building Development','Sports Materials','Computer Equipment','Medical Expenses','Transportation Expenses','Government Fees','Other Expenses'];
+const sample=()=>({open:{Cash:0,Bank:0},tx:[]});
+let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+db=db&&db.tx?db:sample();db.tx=db.tx.filter(t=>!t.cancel);db.users=db.users||[];if(db.auth&&!db.users.length){db.users=[{user:'',...db.auth}]}
+db.cats=db.cats||{R:[...FEES],P:[...EXP]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){$('msg').textContent='Data could not be saved in this browser.'}};
+const total=t=>t.lines.reduce((s,l)=>s+l.a,0);
+function journal(list=db.tx){const j=[];for(const t of list){
+const add=(date,rev)=>{for(const l of t.lines){const dr=t.type=='R'?t.acct:l.h,cr=t.type=='R'?l.h:t.acct;
+j.push({date,no:t.no,party:t.party+(t.narr?' - '+t.narr:'')+(rev?' (cancelled)':''),dr:rev?cr:dr,cr:rev?dr:cr,a:l.a})}};
+add(t.date);if(t.cancel)add(t.cancel,true)}
+return j.sort((a,b)=>a.date.localeCompare(b.date))}
+const bal=(acc,j,before='9999')=>j.filter(e=>e.date<before).reduce((s,e)=>s+(e.dr==acc?e.a:0)-(e.cr==acc?e.a:0),db.open[acc]||0);
+function negative(list){const j=journal(list);return['Cash','Bank'].some(acc=>{let b=db.open[acc];const day={};
+j.forEach(e=>day[e.date]=(day[e.date]||0)+(e.dr==acc?e.a:0)-(e.cr==acc?e.a:0));
+return Object.keys(day).sort().some(d=>(b+=day[d])<0)})}
+const table=(head,rows)=>'<div class="w"><table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const card=(n,v)=>'<div class="c">'+n+'<b>'+v+'</b></div>';
+const options=a=>a.map(x=>'<option>'+x+'</option>').join('');
+let page='Dashboard',lines=[],from='',to='',editing='',month=today.slice(0,7),acc='Cash';
+const views={
+Dashboard(){const live=db.tx.filter(t=>!t.cancel),sum=(ty,d)=>live.filter(t=>t.type==ty&&(!d||t.date==d)).reduce((s,t)=>s+total(t),0),j=journal();
+return '<div class="g">'+card('Fees Today',rs(sum('R',today)))+card('Expenses Today',rs(sum('P',today)))+card('Cash in Hand',rs(bal('Cash',j)))+card('Bank Balance',rs(bal('Bank',j)))+card('Total Received',rs(sum('R')))+card('Total Paid',rs(sum('P')))+card('Net Balance',rs(sum('R')-sum('P')))+'</div><div hidden><h2>Registered users</h2><p>'+db.users.map(u=>u.user).join(', ')+'</p><label>Mobile number<input id="nu" inputmode="tel" autocomplete="off"></label><label>New password<input id="np" type="password" autocomplete="new-password"></label><p><button id="addUser">Register user</button> <button id="myCode">New recovery code for my ID</button></p></div><h2>School name</h2><label>Name<input id="school" maxlength="60" value="'+esc(nm())+'"></label><p><button id="saveName">Save school name</button></p><h2>Opening balances</h2><label>Cash (₹)<input id="oc" type="number" min="0" value="'+db.open.Cash+'"></label><label>Bank (₹)<input id="ob" type="number" min="0" value="'+db.open.Bank+'"></label><p><button id="open">Save opening balances</button></p>'},
+Receipt(){return '<h2>Receipt</h2><div class="g">'+RECEIPTS.map(v=>'<button class="go" data-page="'+v+'">'+v+'</button>').join('')+'</div>'},'Fee Receipt'(){return form('R')},'Other Receipt'(){return other()},Voucher(){return form('P')},Contra(){return contra()},Audit(){return audit()},'Online Services'(){return '<h2>Online Services</h2><div class="g">'+SERVICES.map(v=>'<button class="go" data-page="'+v+'">'+v+'</button>').join('')+'</div>'},EPF(){return epf()},'12A'(){return ngo('12A')},'80G'(){return ngo('80G')},
+'Cash Book'(){const j=journal(),f=from||'0000',u=(to||'9999')+'~';
+const side=(title,key,other,end)=>{const rows=j.filter(e=>e.date>=f&&e.date<u&&(e[key]=='Cash'||e[key]=='Bank')).map(e=>[dmy(e.date),esc(e.party)+' / '+e[other],e.no,e[key]=='Cash'?rs(e.a):'',e[key]=='Bank'?rs(e.a):'']);
+const first=['',end?'<b>Closing balance</b>':'<b>Opening balance</b>','',rs(bal('Cash',j,end?u:f)),rs(bal('Bank',j,end?u:f))];
+const sum=a=>rs(bal(a,j,f)+j.filter(e=>e.date>=f&&e.date<u&&e.dr==a).reduce((n,e)=>n+e.a,0));
+const tot=['','<b>Total</b>','',sum('Cash'),sum('Bank')];
+return '<h2>'+title+'</h2>'+table(['Date','Particulars','Voucher','Cash','Bank'],(end?rows.concat([first]):[first].concat(rows)).concat([tot]))};
+return '<p class="np"><button id="pdf" class="go">Download PDF</button></p><label class="np">From date<input type="date" id="from" value="'+from+'"></label><label class="np">To date<input type="date" id="to" value="'+to+'"></label><h2 class="ph">'+esc(nm())+': Double Column Cash Book '+(from?'from '+dmy(from)+' ':'')+(to?'to '+dmy(to):'')+'</h2><div class="two"><div>'+side('Receipt (Debit)','dr','cr')+'</div><div>'+side('Payment (Credit)','cr','dr',true)+'</div></div>'},
+Ledger(){const j=journal(),all=[...new Set(['Cash','Bank',...j.flatMap(e=>[e.dr,e.cr])])];let b=db.open[acc]||0;
+const rows=j.filter(e=>e.dr==acc||e.cr==acc).map(e=>{const d=e.dr==acc?e.a:0,c=e.cr==acc?e.a:0;b+=d-c;return[dmy(e.date),esc(e.party),e.no,d?rs(d):'',c?rs(c):'',rs(Math.abs(b))+(b<0?' Cr':' Dr')]});
+return '<p class="np"><button id="pdf" class="go">Download PDF</button></p><label class="np">Account<select id="acc">'+all.map(a=>'<option'+(a==acc?' selected':'')+'>'+a+'</option>').join('')+'</select></label><p>Opening: '+rs(db.open[acc]||0)+'</p>'+table(['Date','Particulars','Voucher','Debit','Credit','Balance'],rows)+'<h2>All Entries</h2>'+entries()}};
+function entries(){const sum=ty=>rs(db.tx.filter(t=>t.type==ty&&!t.cancel).reduce((s,t)=>s+total(t),0));return table(['No.','Date','Name','Head','Debit (Received)','Credit (Payment)','Mode',''],db.tx.slice().reverse().map(t=>[t.no,dmy(t.date),esc(t.party)+(t.info?' ('+esc(t.info)+')':''),t.lines.map(l=>l.h).join(', '),t.type!='P'?rs(total(t)):'',t.type!='R'?rs(total(t)):'',t.mode,t.cancel?'Cancelled':'<button data-edit="'+t.no+'">Edit</button> <button data-cancel="'+t.no+'">Delete</button>']).concat([['','','<b>Total</b>','',sum('R'),sum('P'),'','']]))}
+async function pdf(){try{
+const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+doc.setFontSize(13);const book=page=='Cash Book';
+doc.text(book?document.querySelector('.ph').textContent:nm()+': Ledger ('+acc+') and All Entries',148,10,{align:'center'});
+if(!book){const [a,b]=document.querySelectorAll('#app table');const cells=(t,n)=>[...t.rows].map(row=>[...row.cells].slice(0,n).map((c,i)=>(n==8&&i==7&&c.querySelector('button')?'Active':c.textContent).replace(/₹/g,'Rs ')));
+const draw=(rows,y)=>{if(n8(rows))rows[0][7]='Status';doc.autoTable({head:[rows[0]],body:rows.slice(1),startY:y,theme:'grid',styles:{fontSize:8}})},n8=rows=>rows[0].length==8;
+draw(cells(a,6),16);let y=doc.lastAutoTable.finalY+10;if(y>180){doc.addPage();y=16}doc.setFontSize(11);doc.text('All Entries',14,y-2);draw(cells(b,8),y)}else
+document.querySelectorAll('.two table').forEach((t,i)=>{const rows=[...t.rows].map(row=>[...row.cells].map(c=>c.textContent.replace(/₹/g,'Rs ')));
+const x=i?151:7;doc.setPage(1);doc.setFontSize(10);doc.text(i?'Payment (Credit)':'Receipt (Debit)',x,17);
+doc.autoTable({head:[rows[0]],body:rows.slice(1),startY:19,theme:'grid',tableWidth:139,margin:{left:x,right:297-x-139},styles:{fontSize:7,cellPadding:1.2},columnStyles:{0:{cellWidth:18},2:{cellWidth:14},3:{cellWidth:24},4:{cellWidth:24}}})});
+const filename=book?'ssvm-cash-book.pdf':'ssvm-ledger.pdf',d=window.claude&&await window.claude.use('downloads');
+if(d)await d.save({filename,data:doc.output('blob')});else doc.save(filename);
+}catch(e){$('msg').textContent='PDF was not downloaded. Please try again.'}}
+function slipButton(t,label){return t?'<p><button class="go" data-slip="'+t.no+'">'+label+'</button></p>':''}
+async function slip(no){try{const t=db.tx.find(x=>x.no==no),two=t.type!='C';
+const doc=new window.jspdf.jsPDF({format:two?'a4':'a5'}),mid=doc.internal.pageSize.getWidth()/2;
+const title={R:t.lines.some(l=>OTHER.includes(l.h))?'Money Receipt':'Fee Receipt',P:'Payment Voucher',C:'Contra Voucher'}[t.type],money=n=>'Rs '+n.toLocaleString('en-IN');
+const copy=(top,label)=>{doc.setFontSize(14);doc.text(nm(),mid,top+10,{align:'center'});doc.setFontSize(11);doc.text(title+(label?' - '+label:''),mid,top+16,{align:'center'});
+const styles={fontSize:9,cellPadding:1.5};
+doc.autoTable({startY:top+20,theme:'plain',styles,columnStyles:{0:{cellWidth:30}},body:[['Number',t.no],['Date',dmy(t.date)],[t.type!='R'?'Paid to':t.lines.some(l=>OTHER.includes(l.h))?'Received from':'Student',t.party],['Details',t.info],['Mode',t.mode],['Narration',t.narr||'']]});
+doc.autoTable({startY:doc.lastAutoTable.finalY+2,theme:'grid',styles,head:[['Head','Amount']],body:t.lines.map(l=>[l.h,money(l.a)]).concat([['Total',money(total(t))]])});
+const y=doc.lastAutoTable.finalY+14;doc.setFontSize(10);doc.text('Signature: ______________',mid*2-14,y,{align:'right'});if(two){doc.setLineWidth(.6);doc.rect(6,top+4,mid*2-12,Math.max(y-top-1,140));doc.setLineWidth(.2)}return y};
+const y=copy(0,two?'ORIGINAL':'');
+if(two){if(y<144){doc.setLineDashPattern([2,2],0);doc.line(8,148.5,202,148.5);doc.setLineDashPattern([],0);copy(148.5,'DUPLICATE')}else{doc.addPage();copy(0,'DUPLICATE')}}
+const filename=t.no+'.pdf',d=window.claude&&await window.claude.use('downloads');
+if(d)await d.save({filename,data:doc.output('blob')});else doc.save(filename);
+}catch(e){$('msg').textContent='PDF was not downloaded. Please try again.'}}
+function history(type){const list=db.tx.filter(t=>t.type==type&&t.date.startsWith(type=='C'?'':month)&&!t.lines.some(l=>OTHER.includes(l.h))).reverse();
+const sum=list.filter(t=>!t.cancel).reduce((s,t)=>s+total(t),0);
+return '<h2>'+({R:'Fee Receipt',P:'Voucher',C:'Contra'}[type])+' History '+(type=='C'?'':month?month.split('-').reverse().join('-'):'(All months)')+'</h2><p><b>Total: '+rs(sum)+'</b></p>'+(list.length?table(['PDF','No.','Date','Name','Head','Amount','Status'],list.map(t=>['<button data-slip="'+t.no+'">Download PDF</button>',t.no,dmy(t.date),esc(t.party)+(t.narr?' - '+esc(t.narr):''),t.lines.map(l=>l.h).join(', '),rs(total(t)),t.cancel?'Cancelled':'<button data-edit="'+t.no+'">Edit</button> <button data-cancel="'+t.no+'">Delete</button>'])):'<p>No entries yet.</p>')}
+function monthBox(type){return '<h2>Monthly Report</h2><label>Month<input type="month" id="month" value="'+month+'"></label><p><button class="go" id="mpdf">Download monthly '+(type=='R'?'Fee Receipt':'Voucher')+' PDF</button></p>'}
+async function monthly(m,only){try{if(!m){$('msg').textContent='Select a month.';return}
+const doc=new window.jspdf.jsPDF({orientation:'landscape'}),money=n=>'Rs '+n.toLocaleString('en-IN'),label=m.split('-').reverse().join('-'),sums={};
+doc.setFontSize(14);doc.text(nm()+': Monthly '+(only=='R'?'Receipts ':'Vouchers ')+label,148,12,{align:'center'});let y=22;
+for(const [type,title] of [['R','Receipts'],['P','Payments']].filter(x=>x[0]==only)){const list=db.tx.filter(t=>t.type==type&&t.date.startsWith(m)&&!t.lines.some(l=>OTHER.includes(l.h))).sort((a,b)=>a.date.localeCompare(b.date));
+sums[type]=list.filter(t=>!t.cancel).reduce((s,t)=>s+total(t),0);
+if(y>180){doc.addPage();y=16}doc.setFontSize(11);doc.text(title,14,y);
+doc.autoTable({startY:y+2,theme:'grid',styles:{fontSize:8},head:[['No.','Date','Name','Head','Mode','Status','Amount']],body:list.map(t=>[t.no,dmy(t.date),t.party+(t.narr?' - '+t.narr:''),t.lines.map(l=>l.h).join(', '),t.mode,t.cancel?'Cancelled':'Active',money(total(t))]).concat([['','','','','','Total',money(sums[type])]])});
+y=doc.lastAutoTable.finalY+10}
+const filename=(only=='R'?'receipts-':'vouchers-')+label+'.pdf',d=window.claude&&await window.claude.use('downloads');
+if(d)await d.save({filename,data:doc.output('blob')});else doc.save(filename);
+}catch(e){$('msg').textContent='PDF was not downloaded. Please try again.'}}
+function contra(){return '<h2>Contra Entry</h2><form id="f" data-type="C"><label>Date<input type="date" name="date" value="'+today+'" max="'+today+'" required></label><label>Transfer<select name="dir"><option value="Cash">Cash deposited into Bank</option><option value="Bank">Cash withdrawn from Bank</option></select></label><label>Amount (₹)<input name="amt" type="number" min="1" step="1" required></label><label>Note<input name="info"></label><p><button class="go">Save</button></p></form>'+history('C')}
+function saveContra(form){const f=new FormData(form),from=f.get('dir'),a=Number(f.get('amt'));
+if(!Number.isInteger(a)||a<=0){$('msg').textContent='Enter a whole amount.';return}
+const no=editing||'C-'+(Math.max(db.nC||0,...db.tx.filter(x=>x.type=='C').map(x=>Number(x.no.split('-')[1])))+1);
+const t={no,type:'C',date:f.get('date'),party:(from=='Cash'?'Cash deposited into Bank':'Cash withdrawn from Bank')+' (C)',info:f.get('info').trim(),mode:'Contra',acct:from,lines:[{h:from=='Cash'?'Bank':'Cash',a}]};
+const list=editing?db.tx.map(x=>x.no==editing?t:x):db.tx.concat(t);
+if(negative(list)){$('msg').textContent='Not saved: not enough money in '+from+'.';scrollTo(0,0);return}
+db.tx=list;editing='';save();render();$('msg').textContent=no+' saved. Cash Book updated.'}
+function category(b){const type=$('f').dataset.type,list=db.cats[type],old=$('head').value,say=m=>$('msg').textContent=m;
+let name=$('cat').value.replace(/[<>&"']/g,'').trim(),pick=name;
+if(b.id=='catDel'){if(list.length<2){say('Keep at least one category.');return}
+if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirm remove?';return}
+delete b.dataset.sure;b.textContent='Remove selected';list.splice(list.indexOf(old),1);pick=list[0];say(old+' removed from the list. Old entries are unchanged.')}
+else{if(!name){say('Type a category name first.');return}
+if(['cash','bank',...db.cats.R,...db.cats.P,...db.tx.filter(t=>t.type!='C').flatMap(t=>t.lines.map(l=>l.h))].some(x=>x.toLowerCase()==name.toLowerCase())){say('That name is already used.');return}
+if(b.id=='catAdd'){list.push(name);say(name+' added.')}else{list[list.indexOf(old)]=name;
+for(const l of db.tx.filter(t=>t.type==type).flatMap(t=>t.lines).concat(lines))if(l.h==old)l.h=name;
+say(old+' renamed to '+name+'.')}}
+$('head').innerHTML=options(list);$('head').value=pick;$('cat').value='';save();showLines();$('hist').innerHTML=history(type)}
+async function makeHash(salt,user,pw){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|'+user+'|'+pw));return Array.from(new Uint8Array(bytes)).join('.')}
+let me='',resetting=false,registering=false;
+function loginMode(mode){resetting=mode=='reset';registering=mode=='register';$('rcl').hidden=!resetting;$('apl').hidden=!registering;
+$('login').textContent=resetting?'Reset password':registering||!db.users.length?'Register':'Login';
+$('forgot').hidden=$('reg').hidden=!db.users.length;$('forgot').textContent=resetting?'Back to login':'Forgot password?';$('reg').textContent=registering?'Back to login':'New registration';
+$('hint').textContent=resetting?'Enter your mobile number, recovery code and a new password.':registering?'Enter the new mobile number and password. An existing user must enter their password to approve.':db.users.length?'Please log in.':'Register with your mobile number and a password (6 or more characters).'}
+const isMobile=v=>/^[6-9][0-9]{9}$/.test(v);
+const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
+const codeNote=(user,c)=>'Recovery code for '+user+': '+c+'. Write it down now. It will not be shown again.';
+async function setKeys(u,pw){u.salt=u.salt||String(crypto.getRandomValues(new Uint32Array(2)));if(pw)u.hash=await makeHash(u.salt,u.user,pw);const c=newCode();u.rec=await makeHash(u.salt,u.user,'rec:'+c);return c}
+async function addUser(user,pw){const u={user},c=await setKeys(u,pw);db.users.push(u);save();return c}
+function enterPortal(user,note){me=user;$('user').value=$('pw').value=$('rc').value='';$('land').hidden=true;$('portal').hidden=false;render();$('msg').textContent=note;scrollTo(0,0)}
+async function login(){const user=$('user').value.trim().toLowerCase(),pw=$('pw').value,say=m=>$('hint').textContent=m;
+if(!user||pw.length<6){say('Enter your mobile number and a password of 6 or more characters.');return}
+try{let u;
+if(registering){if(!isMobile(user)){say('Enter a valid 10-digit mobile number.');return}
+if(db.users.some(x=>x.user==user)){say('That mobile number is already registered.');return}
+let ok=false;for(const x of db.users)if(await makeHash(x.salt,x.user,$('ap').value)==x.hash){ok=true;break}
+if(!ok){say('The approval password is wrong.');return}
+$('ap').value='';const c=await addUser(user,pw);enterPortal(user,'Registered. '+codeNote(user,c));return}
+if(resetting){const code=$('rc').value.trim().toUpperCase();u=db.users.find(x=>x.user==user);
+if(!u||!u.rec||await makeHash(u.salt,user,'rec:'+code)!=u.rec){say('Wrong mobile number or recovery code.');return}
+const c=await setKeys(u,pw);save();enterPortal(user,'Password changed. '+codeNote(user,c));return}
+if(!db.users.length){if(!isMobile(user)){say('Enter a valid 10-digit mobile number.');return}
+const c=await addUser(user,pw);enterPortal(user,'Registered. '+codeNote(user,c));return}
+for(const x of db.users)if((x.user==user||!x.user)&&await makeHash(x.salt,user,pw)==x.hash){u=x;break}
+if(!u){say('Wrong mobile number or password.');return}if(!u.user){u.user=user;delete db.auth;save()}
+enterPortal(user,'')}catch(e){say('Login does not work in this browser. Open the https link in Chrome.')}}
+async function newId(){const user=$('nu').value.trim(),pw=$('np').value,say=m=>{$('msg').textContent=m;scrollTo(0,0)};
+if(!isMobile(user)||pw.length<6){say('Enter a 10-digit mobile number and a password of 6 or more characters.');return}
+if(db.users.some(x=>x.user==user)){say('That mobile number is already registered.');return}
+try{const c=await addUser(user,pw);render();say('Registered. '+codeNote(user,c))}catch(e){say('Registration failed.')}}
+async function myCode(){try{const c=await setKeys(db.users.find(x=>x.user==me));save();$('msg').textContent=codeNote(me,c)}catch(e){$('msg').textContent='Could not create a code.'}scrollTo(0,0)}
+const CAPITAL=['Furniture Purchase','Building Development','Computer Equipment'];
+let fy=Number(today.slice(0,4))-(today.slice(5,7)<'04'?1:0);
+const amtRow=(n,v)=>[n,rs(v)],totalRow=v=>['<b>Total</b>','<b>'+rs(v)+'</b>'];
+function audit(){const start=fy+'-04-01',end=(fy+1)+'-03-31',j=journal(),man=db.bs||[];
+const sums=(list)=>{const o={};for(const t of list)for(const l of t.lines)o[l.h]=(o[l.h]||0)+l.a;return o};
+const inFy=t=>t.date>=start&&t.date<=end,add=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const inc=sums(db.tx.filter(t=>t.type=='R'&&inFy(t))),pay=sums(db.tx.filter(t=>t.type=='P'&&inFy(t)));
+const exp={},cap={};for(const h in pay)(CAPITAL.includes(h)?cap:exp)[h]=pay[h];
+const oldCap=sums(db.tx.filter(t=>t.type=='P'&&t.date<start).map(t=>({lines:t.lines.filter(l=>CAPITAL.includes(l.h))})));
+const assets={...oldCap};for(const h in cap)assets[h]=(assets[h]||0)+cap[h];
+const manA=man.filter(m=>m.kind=='Asset'),manL=man.filter(m=>m.kind=='Liability'),sm=a=>a.reduce((n,m)=>n+m.amt,0);
+const oc=bal('Cash',j,start),ob=bal('Bank',j,start),cc=bal('Cash',j,end+'~'),cb=bal('Bank',j,end+'~');
+const fund=oc+ob+add(oldCap)+sm(manA)-sm(manL),sur=add(inc)-add(exp);
+const assetRows=[amtRow('Cash in hand',cc),amtRow('Cash at bank',cb),...Object.entries(assets).map(x=>amtRow(x[0].replace(' Purchase','')+' (asset)',x[1])),...manA.map(m=>amtRow(m.name,m.amt))];
+const liabRows=[amtRow('Capital Fund (opening)',fund),amtRow(sur<0?'Less: Deficit for the year':'Add: Surplus for the year',sur),...manL.map(m=>amtRow(m.name,m.amt))];
+const assetTotal=cc+cb+add(assets)+sm(manA);
+const tb=[['Cash',cc,0],['Bank',cb,0],...Object.entries(assets).map(x=>[x[0],x[1],0]),...manA.map(m=>[m.name,m.amt,0]),...Object.entries(exp).map(x=>[x[0],x[1],0]),['Capital Fund',0,fund],...manL.map(m=>[m.name,0,m.amt]),...Object.entries(inc).map(x=>[x[0],0,x[1]])];
+const dr=tb.reduce((n,x)=>n+x[1],0),cr=tb.reduce((n,x)=>n+x[2],0);
+const sec=(title,head,rows)=>'<h2>'+title+'</h2>'+table(head,rows),two=['Particulars','Amount'];
+return '<label>Financial year<select id="fy">'+[0,1,2,3].map(i=>{const y=Number(today.slice(0,4))-i;return '<option value="'+y+'"'+(y==fy?' selected':'')+'>'+y+'-'+(y+1)+'</option>'}).join('')+'</select></label><p><button class="go" id="apdf">Download Audit PDF</button></p>'
++sec('Trial Balance as on 31-03-'+(fy+1),['Account','Debit','Credit'],tb.map(x=>[x[0],x[1]?rs(x[1]):'',x[2]?rs(x[2]):'']).concat([['<b>Total</b>',rs(dr),rs(cr)]]))
++sec('Income and Expenditure: Income',two,Object.entries(inc).map(x=>amtRow(...x)).concat([totalRow(add(inc))]))
++sec('Income and Expenditure: Expenditure',two,Object.entries(exp).map(x=>amtRow(...x)).concat([amtRow(sur<0?'Deficit':'Surplus',sur),totalRow(add(exp)+sur)]))
++sec('Receipts and Payments: Receipts',two,[amtRow('Opening cash',oc),amtRow('Opening bank',ob),...Object.entries(inc).map(x=>amtRow(...x)),totalRow(oc+ob+add(inc))])
++sec('Receipts and Payments: Payments',two,[...Object.entries(pay).map(x=>amtRow(...x)),amtRow('Closing cash',cc),amtRow('Closing bank',cb),totalRow(add(pay)+cc+cb)])
++sec('Balance Sheet: Liabilities and Fund',two,liabRows.concat([totalRow(fund+sur+sm(manL))]))
++sec('Balance Sheet: Assets',two,assetRows.concat([totalRow(assetTotal)]))
++'<h2>Other assets and liabilities (opening)</h2><label>Type<select id="bsKind"><option>Asset</option><option>Liability</option></select></label><label>Name<input id="bsName" maxlength="50" placeholder="Land, building, loan"></label><label>Amount (₹)<input id="bsAmt" type="number" min="1"></label><p><button id="bsAdd">Add</button></p>'
++man.map((m,i)=>'<p>'+m.kind+': '+m.name+' '+rs(m.amt)+' <button data-bsrm="'+i+'">Remove</button></p>').join('')}
+async function auditPdf(){try{const doc=new window.jspdf.jsPDF(),year=fy+'-'+(fy+1);let y=30;
+const head=()=>{doc.setFontSize(14);doc.text(nm(),105,14,{align:'center'});doc.setFontSize(10);doc.text('Financial Year '+year,105,20,{align:'center'})};head();
+document.querySelectorAll('#app table').forEach(t=>{const title=t.parentElement.previousElementSibling.textContent,rows=[...t.rows].map(row=>[...row.cells].map(c=>c.textContent.replace(/₹/g,'Rs ')));
+if(y>240){doc.addPage();head();y=30}doc.setFontSize(11);doc.text(title,14,y);doc.autoTable({startY:y+3,head:[rows[0]],body:rows.slice(1),theme:'grid',styles:{fontSize:9}});y=doc.lastAutoTable.finalY+10});
+doc.addPage();head();doc.setFontSize(13);doc.text("AUDITOR'S CERTIFICATE (DRAFT FORMAT)",105,32,{align:'center'});doc.setFontSize(10);
+const text='I/We have examined the Balance Sheet of '+nm()+' as on 31-03-'+(fy+1)+', the Income and Expenditure Account and the Receipts and Payments Account for the year ended on that date, with the books of account and vouchers produced.\n\nSubject to the observations below, I/we have obtained the information and explanations considered necessary, and in my/our opinion the statements give a true and fair view.\n\nObservations: ________________________________________________\n\n_____________________________________________________________\n\nFor (CA firm): ______________________\nFirm Registration No.: ______________\nName of Chartered Accountant: _______\nMembership No.: ____________________\nUDIN: ______________________________\nPlace: ____________   Date: __________\n\nSignature and seal: __________________\n\n\nManagement:\n\nAccountant ________     Principal ________     Secretary ________\n\nThis draft is not an audit certificate until a practising Chartered Accountant has verified and signed it.';
+doc.text(doc.splitTextToSize(text,180),14,44);
+const filename='audit-'+year+'.pdf',d=window.claude&&await window.claude.use('downloads');
+if(d)await d.save({filename,data:doc.output('blob')});else doc.save(filename);
+}catch(e){$('msg').textContent='PDF was not downloaded. Please try again.'}}
+const DOCS=['Trust deed / society bylaws (self-certified)','Society or trust registration certificate','PAN of the trust or society','PAN, Aadhaar and address of trustees or committee members','Note on school activities with photos','Audited accounts (if already running)','Earlier 12A / 80G orders (if any)','FCRA registration (if any)','Digital signature (DSC) or EVC ready'];
+function ngo(kind){const done=(db.ngo2||{})[kind]||db.ngo||{};
+return '<h2>'+kind+' Registration (Income Tax)</h2><div class="c"><p>This app cannot submit the form. File it on the official Income Tax e-filing portal after logging in with the trust or society PAN.</p><p><b>Form 104</b>Provisional: new body, activities not started (old Form 10A).</p><p><b>Form 105</b>Regular registration or renewal (old Form 10AB).</p><p>'+(kind=='12A'?'12A (income tax exemption for the trust or society) is now section 332.':'80G (tax benefit for donors) is now section 354. It needs 12A registration (section 332) first.')+'</p><p><a href="https://www.incometax.gov.in/" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Open incometax.gov.in</a></p></div><h2>Document checklist</h2>'+DOCS.map((n,i)=>'<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-doc="'+i+'" style="width:22px;min-height:22px"'+(done[i]?' checked':'')+'><span>'+n+'</span></label>').join('')+'<p><b>'+DOCS.filter((n,i)=>done[i]).length+' of '+DOCS.length+' ready</b></p>'}
+const EPF=['EPF Employee Share','EPF Employer Share','EPF Admin and EDLI Charges'];
+function epf(){const list=db.tx.filter(t=>t.type=='P'&&t.lines.some(l=>EPF.includes(l.h))).reverse();
+return '<h2>EPF Payment</h2><form id="f" data-type="E"><label>Wage month<input type="month" name="wm" required></label><label>Payment date<input type="date" name="date" value="'+today+'" max="'+today+'" required></label>'+EPF.map((h,i)=>'<label>'+h.replace('EPF ','')+' (₹)<input name="e'+i+'" type="number" min="0" step="1"></label>').join('')+'<label>TRRN / Reference no.<input name="ref"></label><label>Paid by<select name="mode">'+options(['Bank Transfer','UPI','Cheque','Cash'])+'</select></label><p><button class="go">Save EPF payment</button></p></form><p>Enter the amounts shown on your EPFO challan. Pay on the <a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener" style="color:var(--acc)">EPFO website</a>.</p><h2>EPF History</h2>'+(list.length?table(['PDF','No.','Date','Details','Amount',''],list.map(t=>['<button data-slip="'+t.no+'">Download PDF</button>',t.no,dmy(t.date),esc(t.party+' '+t.info),rs(total(t)),'<button data-cancel="'+t.no+'">Delete</button>'])):'<p>No EPF payments yet.</p>')}
+function saveEpf(form){const f=new FormData(form),lines2=EPF.map((h,i)=>({h,a:Number(f.get('e'+i))})).filter(l=>l.a>0),say=m=>{$('msg').textContent=m;scrollTo(0,0)};
+if(!lines2.length||lines2.some(l=>!Number.isInteger(l.a))){say('Enter whole amounts from the challan.');return}
+const wm=f.get('wm').split('-').reverse().join('-'),party='EPFO, wage month '+wm;
+if(db.tx.some(t=>t.party==party)&&!form.dataset.sure){form.dataset.sure=1;say('A payment for '+wm+' already exists. Press Save again to add another.');return}
+const n=Math.max(db.nP||0,...db.tx.filter(x=>x.type=='P').map(x=>Number(x.no.split('-')[1])))+1,mode=f.get('mode');
+const t={no:'P-'+n,type:'P',date:f.get('date'),party,info:f.get('ref').trim()?'TRRN '+f.get('ref').trim():'',mode,acct:mode=='Cash'?'Cash':'Bank',lines:lines2};
+if(negative(db.tx.concat(t))){say('Not saved: not enough money in '+t.acct+'.');return}
+db.tx.push(t);save();render();say(t.no+' saved. Cash Book and Ledger updated.')}
+const RECEIPTS=['Fee Receipt','Other Receipt'];
+const SERVICES=['Audit','12A','80G','EPF'];
+const OTHER=['Bank Interest','Donation','Government Grant','Rent Received','Other Income'];
+function other(){const list=db.tx.filter(t=>t.type=='R'&&t.lines.some(l=>OTHER.includes(l.h))).reverse();
+return '<h2>Other Receipt</h2><form id="f" data-type="O"><label>Date<input type="date" name="date" value="'+today+'" max="'+today+'" required></label><label>Type<select name="head">'+options(OTHER)+'</select></label><label>Received from (donor or bank)<input name="party" required></label><label>Amount (₹)<input name="amt" type="number" min="1" step="1" required></label><label>Received by<select name="mode">'+options(['Bank Transfer','Cash','UPI','Cheque'])+'</select></label><label>Narration<input name="narr" maxlength="200"></label><p><button class="go">Save</button></p></form><h2>Other Receipt History</h2>'+(list.length?table(['PDF','No.','Date','From','Type','Amount',''],list.map(t=>['<button data-slip="'+t.no+'">Download PDF</button>',t.no,dmy(t.date),esc(t.party),t.lines.map(l=>l.h).join(', '),rs(total(t)),'<button data-edit="'+t.no+'">Edit</button> <button data-cancel="'+t.no+'">Delete</button>'])):'<p>No other receipts yet.</p>')}
+function saveOther(form){const f=new FormData(form),a=Number(f.get('amt')),say=m=>{$('msg').textContent=m;scrollTo(0,0)};
+if(!Number.isInteger(a)||a<=0){say('Enter a whole amount.');return}
+const n=Math.max(db.nR||0,...db.tx.filter(x=>x.type=='R').map(x=>Number(x.no.split('-')[1])))+1,mode=f.get('mode');
+db.tx.push({no:'R-'+n,type:'R',date:f.get('date'),party:f.get('party').trim(),info:'',narr:f.get('narr').trim(),mode,acct:mode=='Cash'?'Cash':'Bank',lines:[{h:f.get('head'),a}]});
+save();render();say('R-'+n+' saved. Cash Book and Ledger updated.')}
+function form(type){const r=type=='R';
+return '<h2>'+(r?'Fee Receipt':'Payment Voucher')+'</h2><form id="f" data-type="'+type+'"><label>Date<input type="date" name="date" value="'+today+'" max="'+today+'" required></label><label>'+(r?'Student name':'Paid to')+'<input name="party" required></label><label>'+(r?'Class / Section / Admission No.':'Description')+'<input name="info"></label><label>Payment mode<select name="mode">'+options(['Cash','UPI','Bank Transfer','Cheque'])+'</select></label><label>'+(r?'Fee category':'Expense category')+'<select id="head">'+options(db.cats[type])+'</select></label><label>New or corrected category name<input id="cat" maxlength="40"></label><p><button type="button" id="catAdd">Add category</button> <button type="button" id="catEdit">Edit selected</button> <button type="button" id="catDel">Remove selected</button></p><label>Amount (₹)<input id="amt" type="number" min="1" step="1" inputmode="numeric"></label><button type="button" id="add">+ Add another category</button><div id="list"></div><label>Narration<textarea name="narr" rows="3" maxlength="200" style="display:block;width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px"></textarea></label><p><button class="go">Save</button></p></form>'+monthBox(type)+'<div id="hist">'+history(type)+'</div>'}
+function showLines(){$('list').innerHTML=lines.map((l,i)=>'<p>'+l.h+': '+rs(l.a)+' <button type="button" data-rm="'+i+'">Remove</button></p>').join('')+(lines.length?'<b>Total: '+rs(lines.reduce((s,l)=>s+l.a,0))+'</b>':'')}
+function addLine(){const a=Number($('amt').value);if(Number.isInteger(a)&&a>0){lines.push({h:$('head').value,a});$('amt').value='';showLines()}}
+const nm=()=>db.name||'SSVM KHANDAHATA';
+function render(){$('back').hidden=page=='Dashboard';$('back').dataset.page=RECEIPTS.includes(page)?'Receipt':SERVICES.includes(page)?'Online Services':'Dashboard';document.querySelectorAll('.sn').forEach(x=>x.textContent=nm());$('nav').innerHTML=Object.keys(views).filter(v=>!SERVICES.includes(v)&&!RECEIPTS.includes(v)).map(v=>'<button data-page="'+v+'" class="'+(v==page||(v=='Online Services'&&SERVICES.includes(page))||(v=='Receipt'&&RECEIPTS.includes(page))?'on':'')+'">'+v+'</button>').join('');$('app').innerHTML=views[page]()}
+function receipt(t){$('back').hidden=false;$('back').dataset.page=page;$('app').innerHTML='<div class="c" style="border:2px solid var(--ink)"><h2>'+esc(nm())+'</h2><p>'+(t.type=='R'?'Fee Receipt':'Payment Voucher')+' '+t.no+'<br>Date: '+dmy(t.date)+'<br>Name: '+esc(t.party)+' '+esc(t.info)+'<br>Mode: '+t.mode+(t.narr?'<br>Narration: '+esc(t.narr):'')+'</p>'+table(['Head','Amount'],t.lines.map(l=>[l.h,rs(l.a)]).concat([['<b>Total</b>','<b>'+rs(total(t))+'</b>']]))+'<p>Signature: ______________</p></div>'+slipButton(t,'Download PDF')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.rm!==undefined){lines.splice(Number(d.rm),1);showLines()}
+if(d.edit){const t=db.tx.find(x=>x.no==d.edit);page={R:'Fee Receipt',P:'Voucher',C:'Contra'}[t.type];editing=t.no;lines=t.lines.map(l=>({...l}));render();const el=$('f').elements;
+if(t.type=='C'){el.date.value=t.date;el.dir.value=t.acct;el.amt.value=total(t);el.info.value=t.info}else{for(const k of ['date','party','info','mode'])el[k].value=t[k];el.narr.value=t.narr||'';showLines()}$('msg').textContent='Editing '+t.no+'. Correct it and press Save.';scrollTo(0,0)}
+if(d.page){editing='';page=d.page;lines=[];$('msg').textContent='';render()}
+if(b.id=='add')addLine();
+if(b.id=='pdf')pdf();
+if(b.id=='apdf')auditPdf();
+if(b.id=='bsAdd'){const name=$('bsName').value.replace(/[<>&"']/g,'').trim(),amt=Number($('bsAmt').value);if(name&&Number.isInteger(amt)&&amt>0){db.bs=(db.bs||[]).concat({kind:$('bsKind').value,name,amt});save();render();$('msg').textContent=name+' added.'}else $('msg').textContent='Enter a name and a whole amount.'}
+if(d.bsrm!==undefined){db.bs.splice(Number(d.bsrm),1);save();render()}
+if(b.id.startsWith('cat'))category(b);
+if(b.id=='mpdf')monthly($('month').value,$('f').dataset.type);
+if(b.id=='saveName'){const v=$('school').value.trim();if(v){db.name=v;$('msg').textContent='School name saved.';save();render()}else $('msg').textContent='Enter a school name.'}
+if(d.slip)slip(d.slip);
+if(b.id=='enter'){if(db.loginOn){$('box').hidden=false;b.hidden=true;loginMode('')}else enterPortal('','')}
+if(b.id=='login')login();
+if(b.id=='addUser')newId();
+if(b.id=='myCode')myCode();
+if(b.id=='forgot')loginMode(resetting?'':'reset');
+if(b.id=='reg')loginMode(registering?'':'register');
+if(b.id=='logout'){$('portal').hidden=true;$('land').hidden=false;$('box').hidden=true;$('enter').hidden=false;$('app').innerHTML='';$('msg').textContent='';page='Dashboard';editing='';lines=[]}
+if(b.id=='open'){const old=db.open,c=Number($('oc').value),k=Number($('ob').value);db.open={Cash:c,Bank:k};
+if(c<0||k<0||negative(db.tx)){db.open=old;$('msg').textContent='Invalid opening balance.'}else{save();render();$('msg').textContent='Opening balances saved.'}}
+if(d.cancel){if(!d.sure){b.dataset.sure=1;b.textContent='Confirm?';return}
+const list=db.tx.filter(t=>t.no!=d.cancel);
+if(negative(list)){$('msg').textContent='Not deleted: Cash or Bank would go below zero. Delete or edit the related voucher first.';scrollTo(0,0);return}
+const gone=db.tx.find(t=>t.no==d.cancel);db['n'+gone.type]=Math.max(db['n'+gone.type]||0,Number(gone.no.split('-')[1]));
+db.tx=list;editing='';lines=[];acc='Cash';save();render();$('msg').textContent=d.cancel+' deleted.'}});
+document.addEventListener('change',e=>{if(e.target.id=='month'){month=e.target.value;$('hist').innerHTML=history($('f').dataset.type)}if(e.target.id=='fy'){fy=Number(e.target.value);render()}if(e.target.dataset&&e.target.dataset.doc!==undefined){db.ngo2={...db.ngo2,[page]:{...((db.ngo2||{})[page]||db.ngo),[e.target.dataset.doc]:e.target.checked}};save();render()}if(e.target.id=='to'){to=e.target.value;render()}if(e.target.id=='from'){from=e.target.value;render()}if(e.target.id=='acc'){acc=e.target.value;render()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.type=='O'){saveOther(e.target);return}if(e.target.dataset.type=='E'){saveEpf(e.target);return}if(e.target.dataset.type=='C'){saveContra(e.target);return}addLine();if(!lines.length){$('msg').textContent='Enter an amount.';return}
+const f=new FormData(e.target),type=e.target.dataset.type,mode=f.get('mode');
+const t={no:editing||type+'-'+(Math.max(db['n'+type]||0,...db.tx.filter(x=>x.type==type).map(x=>Number(x.no.split('-')[1])))+1),type,date:f.get('date'),party:f.get('party').trim(),info:f.get('info').trim(),narr:f.get('narr').trim(),mode,acct:mode=='Cash'?'Cash':'Bank',lines};
+const list=editing?db.tx.map(x=>x.no==editing?t:x):db.tx.concat(t);
+if(negative(list)){scrollTo(0,0);$('msg').textContent='Not saved: not enough money in '+t.acct+'.';return}
+db.tx=list;editing='';lines=[];$('msg').textContent='Saved. Cash Book and Ledger updated.';save();receipt(t)});
+render();
+</script></body></html>
