@@ -1,0 +1,2 @@
+# Tellywala
+Easy tally
